@@ -1,1 +1,32 @@
-Welcome to the celimar-claude-skills wiki!
+# CEliMaR Claude Skills — Wiki
+
+Documentación extendida de la colección de [Agent Skills](https://docs.claude.com/en/docs/agents-and-tools/agent-skills/overview) para Claude publicada en este repositorio, de uso personal de Mario Alfredo Campos (CEliMaR Consulting Team). El [README](https://github.com/MarioAlfredoCV/celimar-claude-skills#readme) presenta la colección en corto; esta wiki dedica una página a cada skill: qué es, qué beneficios ofrece, qué contiene su carpeta, un caso de uso narrado y su versión o estado.
+
+*Visión. Fusión. Acción.*
+
+## Las seis skills
+
+**Disciplina de trabajo con Claude**
+
+- **[prompt-six-sigma](prompt-six-sigma)** — control de calidad DMAIC en los dos extremos de cada interacción: evalúa el prompt antes de ejecutar y autorrevisa la respuesta antes de entregarla.
+- **[plan-first](plan-first)** — ninguna tarea de múltiples pasos se ejecuta sin plan presentado, supuestos declarados y confirmación explícita del usuario.
+- **[orquestador-asesor](orquestador-asesor)** — lleva a Cowork y Claude Code, para usuarios no-code y low-code, los patrones multiagente orquestador y asesor que Anthropic implementó a nivel de plataforma (API / Managed Agents).
+
+**Calidad de la escritura**
+
+- **[humanizer](humanizer)** — detecta y corrige 38 patrones documentados de escritura generada por IA, en inglés y en español, con base en Wikipedia e investigación revisada por pares.
+
+**Presentaciones**
+
+- **[pptx-pro-max](pptx-pro-max)** — presentaciones PowerPoint **editables** de alto impacto: capa de decisión sobre narrativa, contenido, sistema visual y datos, con motor y validador propios.
+- **[deck-studio](deck-studio)** — presentaciones de **máximo impacto visual**: cada lámina se renderiza como HTML en Chromium y se empaqueta como imagen en un `.pptx` no editable, con ocho estilos propios y exportación a PDF.
+
+Las dos skills de presentaciones son complementarias, no competidoras: la elección entre ellas es el trade-off editabilidad ↔ control visual total, y cada página lo explica.
+
+## Instalación
+
+Cada carpeta del repositorio es una skill independiente y autocontenida. Basta copiarla completa (con su `SKILL.md` y, si aplica, sus subcarpetas `references/`, `scripts/` y `assets/`) dentro del directorio de skills de Claude: `.claude/skills/` en Claude Code, o el directorio equivalente en Cowork o el Agent SDK. Las skills con dependencias técnicas (`pptx-pro-max`, `deck-studio`) las detallan en su propio `README.md` y en su página de esta wiki.
+
+## Licencia
+
+MIT — ver [LICENSE](https://github.com/MarioAlfredoCV/celimar-claude-skills/blob/main/LICENSE).
