@@ -4,13 +4,17 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 *Visión. Fusión. Acción.*
 
-## Las seis skills
+## Las siete skills
 
 **Disciplina de trabajo con Claude**
 
 - **[prompt-six-sigma](prompt-six-sigma)** — control de calidad DMAIC en los dos extremos de cada interacción: evalúa el prompt antes de ejecutar y autorrevisa la respuesta antes de entregarla.
 - **[plan-first](plan-first)** — ninguna tarea de múltiples pasos se ejecuta sin plan presentado, supuestos declarados y confirmación explícita del usuario.
 - **[orquestador-asesor](orquestador-asesor)** — lleva a Cowork y Claude Code, para usuarios no-code y low-code, los patrones multiagente orquestador y asesor que Anthropic implementó a nivel de plataforma (API / Managed Agents).
+
+**Memoria y contexto**
+
+- **[mapa-memoria-proyecto](mapa-memoria-proyecto)** — ingeniería de contexto para un proyecto: una memoria autosuficiente y un MAPA (índice + sub-índice + grafo) que trabajan en sinergia para que Claude consulte solo lo necesario y ahorre del orden de 80–93% de tokens por consulta. Documenta además cómo llevar el mismo contexto a un proyecto gemelo en Chat.
 
 **Calidad de la escritura**
 
