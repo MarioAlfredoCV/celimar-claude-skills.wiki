@@ -1,8 +1,8 @@
-# mapa-memoria-proyecto
+# contexto-pro-max-proyecto
 
 ## Qué es
 
-`mapa-memoria-proyecto` es una skill de **ingeniería de contexto** para proyectos de Claude en **Cowork** o **Claude Code**. Monta y mantiene dos artefactos que trabajan juntos para que Claude tenga el contexto completo de tu proyecto **sin gastar tokens leyéndolo todo** en cada conversación:
+`contexto-pro-max-proyecto` es una skill de **ingeniería de contexto** para proyectos de Claude en **Cowork** o **Claude Code**. Monta y mantiene dos artefactos que trabajan juntos para que Claude tenga el contexto completo de tu proyecto **sin gastar tokens leyéndolo todo** en cada conversación:
 
 - **La memoria** (`<memoria>.md`, en la raíz del proyecto) — la **fuente de verdad**. Guarda el conocimiento del proyecto redactado de forma **autosuficiente** (se entiende y se responde sin abrir ningún otro archivo) y con cada sección clasificada `Crítico` o `Normal`.
 - **El MAPA** (`MAPA-<proyecto>.md`) — la **capa de enrutamiento**, derivada de la memoria. Es un **índice** de las secciones, un **sub-índice** de las secciones gigantes y un **grafo dirigido** de relaciones. Se lee primero, para ubicar y consultar únicamente lo que la pregunta necesita.
@@ -110,7 +110,7 @@ La lectura correcta es que son **complementarias, no rivales**. La memoria autom
 ## Qué vas a encontrar aquí
 
 - `SKILL.md` — el flujo completo: compuerta de ambiente (Cowork o Claude Code), lectura del config, modo **bootstrap** (crear de cero) o **actualizar** (comparar y reconciliar), reglas de autosuficiencia y clasificación `Crítico`/`Normal`, estructura de espejo de carpetas, regeneración del MAPA con verificación de anclas, y el setup de la instrucción del proyecto.
-- `references/config.md` — el esquema del archivo `mapa-memoria.config.md` (proyecto, memoria, MAPA, fuentes, carpeta privada) y las preguntas de la primera corrida.
+- `references/config.md` — el esquema del archivo `contexto-pro-max.config.md` (proyecto, memoria, MAPA, fuentes, carpeta privada) y las preguntas de la primera corrida.
 - `references/instrucciones-proyecto.md` — el texto de arranque para pegar en las instrucciones del proyecto de Cowork.
 - `references/formato-mapa.md` — la estructura exacta del MAPA: índice, sub-índice de gigantes y grafo dirigido, con sus reglas.
 - `references/tecnicas.md` — cómo desagregar una sección gigante con `####` verificando que el texto queda idéntico (fidelidad), y cómo extraer contenido por tipo de archivo.

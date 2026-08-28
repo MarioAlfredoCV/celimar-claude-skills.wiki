@@ -14,7 +14,7 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 **Memoria y contexto**
 
-- **[mapa-memoria-proyecto](mapa-memoria-proyecto)** — ingeniería de contexto para un proyecto: una memoria autosuficiente y un MAPA (índice + sub-índice + grafo) que trabajan en sinergia para que Claude consulte solo lo necesario y ahorre del orden de 80–93% de tokens por consulta. Documenta además cómo llevar el mismo contexto a un proyecto gemelo en Chat.
+- **[contexto-pro-max-proyecto](contexto-pro-max-proyecto)** — ingeniería de contexto para un proyecto: una memoria autosuficiente y un MAPA (índice + sub-índice + grafo) que trabajan en sinergia para que Claude consulte solo lo necesario y ahorre del orden de 80–93% de tokens por consulta. Documenta además cómo llevar el mismo contexto a un proyecto gemelo en Chat.
 
 **Calidad de la escritura**
 
