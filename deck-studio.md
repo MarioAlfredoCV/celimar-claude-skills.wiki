@@ -25,6 +25,7 @@ El `.pptx` resultante no es editable en PowerPoint, porque cada lámina es una i
 - `references/05-motor-y-render.md` — cómo correr el motor, la lógica de detección del Chromium instalado en el entorno, y el manejo de fuentes vía Google Fonts o incrustadas para render offline.
 - `references/06-proceso-qa.md` — el proceso de principio a fin, el checklist de QA visual y el QA técnico del paquete antes de entregar.
 - `assets/slide-frame.css` — el CSS que fija el contrato de 1600×900 y la zona segura; cada estilo carga primero este archivo y luego su propio bloque de estilo.
+- `scripts/ensure_engine.mjs` — prepara el motor solo (Node, Chromium, Python) cuando la skill corre en Claude Code, en la máquina del usuario; en Cowork y en Chat no hace falta, el motor ya viene listo.
 - `scripts/render_deck.mjs` — el motor que convierte las láminas HTML en PNG con Playwright y Chromium, y las empaqueta en el `.pptx`.
 - `scripts/export_pdf.py` — une los PNG en un PDF único sin recompresión, para la entrega final tras la aceptación del usuario.
 - `scripts/check_deck.py` — QA automático del `.pptx` generado; confirma que abre, que cada lámina lleva su imagen a sangre, y que el número de láminas coincide con el de PNG renderizados.
@@ -39,11 +40,14 @@ Con cada lámina resuelta como un archivo HTML numerado (`01.html`, `02.html`, y
 
 ## Requisitos
 
-- Node.js con los paquetes `pptxgenjs` y `playwright` (`npm install pptxgenjs playwright`).
-- Un navegador Chromium para Playwright: el motor lo detecta en el entorno, o se instala con `npx playwright install chromium` (unos 150 MB, una sola vez).
-- Python 3 con `img2pdf` (o `Pillow` como respaldo) para la exportación a PDF, y `python-pptx` para el QA del paquete (`pip install img2pdf python-pptx`).
-- Conexión a red durante el render si las láminas cargan Google Fonts por `<link>`; en su defecto, fuentes web-safe o incrustadas como `@font-face` con `data:` URI para un render completamente offline.
+El motor viene precargado en Cowork y en Chat — ahí no hace falta instalar nada. Si la skill corre en Claude Code (versión de escritorio o de línea de comandos, en la propia máquina), el motor no viene de fábrica: el Paso 0 del flujo lo prepara solo, corriendo una vez `node scripts/ensure_engine.mjs` (idempotente, no reinstala lo que ya está). Esa preparación deja listas tres piezas, todas de uso libre:
+
+- Node.js con `pptxgenjs` y `playwright`, instalados en el `node_modules` de la propia carpeta de la skill — nunca en la carpeta del deck ni en la raíz del proyecto, porque `render_deck.mjs` es un script fijo que resuelve sus imports desde ahí.
+- Un navegador Chromium para Playwright, cuya versión de build debe coincidir con la de `playwright` instalada; un desajuste entre ambos le impide arrancar.
+- Python 3 con `img2pdf` y `python-pptx`. Sin `img2pdf`, la exportación a PDF cae a `Pillow` como respaldo, que en Windows degrada el resultado a 256 colores.
+
+Conexión a red durante el render si las láminas cargan Google Fonts por `<link>`; en su defecto, fuentes web-safe o incrustadas como `@font-face` con `data:` URI para un render completamente offline.
 
 ## Versión
 
-Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 26 de agosto de 2026.
+Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 28 de agosto de 2026.
