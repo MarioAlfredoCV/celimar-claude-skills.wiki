@@ -43,11 +43,11 @@ Con cada lámina resuelta como un archivo HTML numerado (`01.html`, `02.html`, y
 El motor viene precargado en Cowork y en Chat — ahí no hace falta instalar nada. Si la skill corre en Claude Code (versión de escritorio o de línea de comandos, en la propia máquina), el motor no viene de fábrica: el Paso 0 del flujo lo prepara solo, corriendo una vez `node scripts/ensure_engine.mjs` (idempotente, no reinstala lo que ya está). Esa preparación deja listas tres piezas, todas de uso libre:
 
 - Node.js con `pptxgenjs` y `playwright`, instalados en el `node_modules` de la propia carpeta de la skill — nunca en la carpeta del deck ni en la raíz del proyecto, porque `render_deck.mjs` es un script fijo que resuelve sus imports desde ahí.
-- Un navegador Chromium para Playwright, cuya versión de build debe coincidir con la de `playwright` instalada; un desajuste entre ambos le impide arrancar.
+- Un navegador Chromium para Playwright, cuya versión de build debe coincidir con la de `playwright` instalada; un desajuste entre ambos le impide arrancar. Hay una segunda causa de fallo, distinta del desajuste de versión y confirmada en pruebas reales: puede faltar una **biblioteca del sistema** (se detectó `libXdamage.so.1` en un sandbox sin privilegios de root). `ensure_engine.mjs` la repara sola, sin root — descarga el paquete `.deb` sin instalarlo (`apt-get download`, que no requiere privilegios) y lo vincula localmente en `.local-libs/` dentro de la propia carpeta de la skill, sin tocar el sistema.
 - Python 3 con `img2pdf` y `python-pptx`. Sin `img2pdf`, la exportación a PDF cae a `Pillow` como respaldo, que en Windows degrada el resultado a 256 colores.
 
 Conexión a red durante el render si las láminas cargan Google Fonts por `<link>`; en su defecto, fuentes web-safe o incrustadas como `@font-face` con `data:` URI para un render completamente offline.
 
 ## Versión
 
-Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 28 de agosto de 2026.
+Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 28 de agosto de 2026 — corrección del arranque de Chromium en sandboxes sin privilegios de root (ver Requisitos), hallada y probada de verdad al construir la skill hermana [infographic-studio](infographic-studio).

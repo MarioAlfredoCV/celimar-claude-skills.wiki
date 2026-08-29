@@ -4,7 +4,7 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 *Visión. Fusión. Acción.*
 
-## Las siete skills
+## Las ocho skills
 
 **Disciplina de trabajo con Claude**
 
@@ -27,9 +27,13 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 Las dos skills de presentaciones son complementarias, no competidoras: la elección entre ellas es el trade-off editabilidad ↔ control visual total, y cada página lo explica.
 
+**Infografías**
+
+- **[infographic-studio](infographic-studio)** — infografías de **una sola pieza**: un lienzo HTML de ancho fijo y alto libre, capturado completo (sin recortar) como PNG de alta resolución, con PDF de una página al aceptarse. Hermana de deck-studio (comparte la técnica de render y los ocho estilos), pero para una pieza continua que se lee un rato, no para láminas que se glancean una a una.
+
 ## Instalación
 
-Cada carpeta del repositorio es una skill independiente y autocontenida. Basta copiarla completa (con su `SKILL.md` y, si aplica, sus subcarpetas `references/`, `scripts/` y `assets/`) dentro del directorio de skills de Claude: `.claude/skills/` en Claude Code, o el directorio equivalente en Cowork o el Agent SDK. Las skills con dependencias técnicas (`pptx-pro-max`, `deck-studio`) las detallan en su propio `README.md` y en su página de esta wiki.
+Cada carpeta del repositorio es una skill independiente y autocontenida. Basta copiarla completa (con su `SKILL.md` y, si aplica, sus subcarpetas `references/`, `scripts/` y `assets/`) dentro del directorio de skills de Claude: `.claude/skills/` en Claude Code, o el directorio equivalente en Cowork o el Agent SDK. Las skills con dependencias técnicas (`pptx-pro-max`, `deck-studio`, `infographic-studio`) las detallan en su propio `README.md` y en su página de esta wiki.
 
 ## Licencia
 
