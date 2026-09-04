@@ -4,7 +4,7 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 *Visión. Fusión. Acción.*
 
-## Las ocho skills
+## Las nueve skills
 
 **Disciplina de trabajo con Claude**
 
@@ -30,6 +30,10 @@ Las dos skills de presentaciones son complementarias, no competidoras: la elecci
 **Infografías**
 
 - **[infographic-studio](infographic-studio)** — infografías de **una sola pieza**: un lienzo HTML de ancho fijo y alto libre, capturado completo (sin recortar) como PNG de alta resolución, con PDF de una página al aceptarse. Hermana de deck-studio (comparte la técnica de render y los ocho estilos), pero para una pieza continua que se lee un rato, no para láminas que se glancean una a una.
+
+**Puente a herramientas externas**
+
+- **[prezi-ai-bridge](prezi-ai-bridge)** — arma el puente entre Claude y Prezi AI cuando no existe conector real (sin MCP, sin API pública de creación de contenido, sin integración en Zapier/Make/n8n): entrega un único documento con el contenido en limpio y un prompt optimizado con pruebas reales, listo para pegar en Word y subir a Prezi.
 
 ## Instalación
 
