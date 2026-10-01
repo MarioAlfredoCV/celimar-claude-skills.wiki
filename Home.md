@@ -4,7 +4,7 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 *Visión. Fusión. Acción.*
 
-## Las nueve skills
+## Las diez skills
 
 **Disciplina de trabajo con Claude**
 
@@ -14,7 +14,7 @@ Documentación extendida de la colección de [Agent Skills](https://docs.claude.
 
 **Memoria y contexto**
 
-- **[contexto-pro-max-proyecto](contexto-pro-max-proyecto)** — ingeniería de contexto para un proyecto: una memoria autosuficiente y un MAPA (índice + sub-índice + grafo) que trabajan en sinergia para que Claude consulte solo lo necesario y ahorre del orden de 80–93% de tokens por consulta. Documenta además cómo llevar el mismo contexto a un proyecto gemelo en Chat.
+- **[contexto-pro-max-proyecto](contexto-pro-max-proyecto)** — ingeniería de contexto para una carpeta de trabajo en Claude Code local: una memoria autosuficiente y un MAPA (índice + sub-índice + grafo) que trabajan en sinergia para que Claude consulte solo lo necesario y ahorre del orden de 80–93% de tokens por consulta. Deja el arranque en el `CLAUDE.md`, respalda opcionalmente en GitHub y documenta cómo llevar el mismo contexto a un proyecto gemelo en Chat.
 
 **Calidad de la escritura**
 
@@ -30,6 +30,10 @@ Las dos skills de presentaciones son complementarias, no competidoras: la elecci
 **Infografías**
 
 - **[infographic-studio](infographic-studio)** — infografías de **una sola pieza**: un lienzo HTML de ancho fijo y alto libre, capturado completo (sin recortar) como PNG de alta resolución, con PDF de una página al aceptarse. Hermana de deck-studio (comparte la técnica de render y los ocho estilos), pero para una pieza continua que se lee un rato, no para láminas que se glancean una a una.
+
+**Documentos y PDF**
+
+- **[web-to-print](web-to-print)** — convierte cualquier página web en un artículo editorial limpio en PDF tamaño carta, con resumen editorial al inicio: extrae solo el contenido, cuida la composición (sin huérfanos ni cajas partidas) y funciona con la extensión de Chrome, en Chat o en Claude Code local.
 
 **Puente a herramientas externas**
 
