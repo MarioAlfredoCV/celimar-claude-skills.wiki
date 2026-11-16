@@ -29,7 +29,11 @@ La emulación es honesta sobre qué se traslada y qué no:
 
 - Cuatro salidas posibles del análisis — ninguna, solo-asesor, solo-orquestador, combinada — con una matriz de decisión que evita el error más común: montar una orquesta para una tarea que un solo agente resuelve mejor.
 - Guardarraíles tomados del propio cookbook: no delegar preguntas estrechas, no delegar juicio de frontera sobre material crudo (un worker barato puede "resumir de más" justo lo importante), y recordar que los workers solo verifican lo que el brief especifica.
-- Roster de modelos por defecto según estrategia (qué modelo asignar a workers y asesor), con la advertencia explícita de que el modelo del hilo principal lo controla el usuario, no la skill.
+- Roster fijo de modelos y esfuerzos por estrategia, siempre con la versión más reciente de cada familia, y con la advertencia explícita de que el modelo del hilo principal lo controla el usuario, no la skill:
+  - **Solo-asesor:** ejecutor Sonnet en esfuerzo máximo; asesor Fable en esfuerzo medio.
+  - **Solo-orquestador:** líder Fable en esfuerzo medio; ejecutores Sonnet en esfuerzo máximo; extractores Haiku en esfuerzo máximo, sin revisor.
+  - **Combinada:** líder Fable en esfuerzo medio; todos los workers Haiku en esfuerzo máximo; extractores-clasificadores Haiku en esfuerzo medio con revisor Sonnet en esfuerzo máximo; asesor Fable en esfuerzo medio.
+- Regla de emergencia en la combinada: si se agota la cuota de uso de Fable, entra Opus con esfuerzo high como asesor (lo cambia la skill) y como líder (lo cambia el usuario en su sesión).
 - Esquema de ronda de revisiones anunciado por adelantado: cuando el usuario pide ajustes tras ver la primera versión, la skill re-delega con la misma organización en lugar de improvisar.
 - Se acopla a `plan-first` y `prompt-six-sigma` sin duplicarlas: plan-first pone la compuerta de aprobación, six-sigma el QA genérico, y esta skill la estrategia multiagente.
 
@@ -38,7 +42,7 @@ La emulación es honesta sobre qué se traslada y qué no:
 - `SKILL.md` — el flujo completo: verificación del entorno (requiere subagentes: Cowork o Claude Code, no Chat), clasificación de la tarea, construcción del plan de ejecución, mecánica de delegación y ronda de revisiones.
 - `references/matriz-decision.md` — las señales y ejemplos para elegir estrategia cuando la tarea no calza de inmediato.
 - `references/plantilla-plan.md` — el molde de la sección de Organización que se integra al plan presentado al usuario.
-- `references/prompts-roles.md` — las plantillas de instrucciones para cada rol (worker, asesor), incluido cómo debe tratarse el consejo del asesor cuando la evidencia empírica lo contradice.
+- `references/prompts-roles.md` — las plantillas de instrucciones para cada rol (líder, worker, extractor-clasificador, revisor del extractor, asesor), incluido cómo debe tratarse el consejo del asesor cuando la evidencia empírica lo contradice.
 
 ## Caso de uso
 
@@ -46,4 +50,4 @@ Un equipo tiene 8 transcripciones de reuniones y necesita un documento resumen p
 
 ## Versión
 
-Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 23 de agosto de 2026.
+Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 16 de noviembre de 2026.
