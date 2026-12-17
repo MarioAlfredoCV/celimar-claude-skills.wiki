@@ -1,53 +1,107 @@
 # orquestador-asesor
 
+**En una frase:** cuando una solicitud trae mucho que leer y varias cosas que escribir, esta skill arma un equipo pequeño de subagentes (copias de Claude que trabajan en paralelo) y le da a cada puesto el modelo justo. En la prueba más reciente, esa organización fue la más barata y la más rápida de cuatro, sin errores graves (una sola corrida).
+
+## La prueba en un minuto (16 de diciembre de 2026)
+
+Pedimos exactamente lo mismo a cuatro equipos de subagentes: leer 8 reuniones, 8 hilos de correo, un contrato y una tabla, y entregar 8 fichas, un informe y una carta a un cliente. Solo cambió cómo se organizó cada equipo.
+
+| Equipo | Cómo se organizó | Costo | Tiempo | Errores graves / medios / leves |
+|---|---|---|---|---|
+| **2 (el que quedó en la skill)** | **Lectores y redactores más baratos (Sonnet); jefe y revisores potentes** | **US$7.95** | **11.4 min** | **0 / 1 / 1** |
+| 4 | Las reglas de la skill, pero todo con Opus | US$9.56 | 13.6 min | 0 / 2 / 3 |
+| 1 | Lectores potentes (Opus), redactores baratos | US$10.52 | 17.0 min | 0 / 0 / 0 |
+| 3 | Sin las reglas: un equipo todo Opus que se organiza como quiera | US$13.19 | 14.3 min | 0 / 0 / 0 |
+
+```
+Equipo 2  ████████████          US$7.95
+Equipo 4  ██████████████▌       US$9.56
+Equipo 1  ████████████████      US$10.52
+Equipo 3  ████████████████████  US$13.19
+```
+
+**Cuánto ahorra el equipo 2:** 40 % frente a un equipo todo Opus sin las reglas de la skill, 24 % frente a poner a Opus a leer y 17 % frente a las mismas reglas todo con Opus (esta última diferencia es pequeña y puede ser azar). Además fue el más rápido; frente al equipo 1, en parte porque puso a lectores y redactores a trabajar a la vez.
+
+Son dólares a precio de lista de la API: con una suscripción no se pagan aparte, pero sirven para comparar cuánto consume cada equipo.
+
+### Por qué gana
+
+La regla se fijó antes de correr: primero la calidad (ningún error grave en lo que sale a terceros, a lo sumo un error grave en lo interno y al menos 95 % de los compromisos encontrados) y, entre los que aprueban, gana el más barato si no tarda mucho más que el más rápido.
+
+- **Calidad:** los cuatro aprobaron. Todos encontraron los 26 compromisos (quién prometió qué y para cuándo) y las 7 trampas (fechas que no existen, sumas que no cuadran, tareas repetidas o retiradas), y ninguno filtró información interna. Un juez que no sabía quién era quién no halló errores graves en ninguno. Los equipos 1 y 3 salieron sin errores: el 2 ganó por costo y tiempo, no por calidad.
+- **De dónde sale el ahorro:** de ordenar el trabajo con las reglas de la skill (equipo 4 contra 3: 28 % menos, ambos con Opus) y de usar Sonnet para leer y redactar (equipo 2 contra 4: 17 % menos encima). Son cifras orientativas, porque entre esos equipos cambiaron además otros detalles.
+- **Revisión:** en una copia del trabajo del equipo 2 se sembraron 10 errores a propósito, y dos revisores configurados igual que los suyos (Opus y Fable) encontraron los 10.
+
+### Cómo trabaja, explicado como una oficina
+
+| Quién | Modelo | Qué hace |
+|---|---|---|
+| Jefe | Opus | Planifica, escribe el informe con las notas de los lectores y las piezas ya revisadas, y reparte las correcciones |
+| Lectores | Sonnet | Leen los documentos y anotan cada dato con la frase exacta de donde salió |
+| Redactores | Sonnet | Escriben las piezas sueltas, 2 o 3 cada uno |
+| Revisor interno | Opus | Revisa las 2 primeras piezas (piloto), luego algunas elegidas por sorteo, y el informe |
+| Revisor externo | Fable (el más potente y caro) | Revisa completo todo lo que sale a terceros |
+
+Tres reglas sencillas:
+
+1. Lo mecánico (citas, cifras, fechas) lo revisan programas, no una IA.
+2. Corrige quien causó el error: si se leyó mal, el lector; si se redactó mal, quien redactó.
+3. Si la muestra trae un error grave, o dos medios, se revisa todo el lote.
+
+### Lo que esta prueba no demuestra
+
+- Fue una sola corrida por equipo, con un caso corto y ficticio. Diferencias de 15 a 20 % pueden ser azar.
+- Con un calificador más estricto, los equipos 2 y 4 no habrían aprobado y habría ganado el 1 (US$10.52).
+- El juez probablemente cuenta de menos los errores medios: una segunda revisión, hecha solo al equipo 2, halló más.
+- No se comparó contra un solo Opus trabajando sin equipo.
+- La skill publicada calcula cuántos lectores usar según la velocidad de Sonnet: en un caso como este pondría 1 en vez de 2, y eso no se ha medido.
+- El diseño anterior de esta skill, con el modelo Haiku, salió 58 % más caro que un Opus con equipo ligero en otra prueba. Por eso la estrategia combinada pasó de Haiku a Sonnet; Haiku se usa solo cuando se reparte lectura sin revisor.
+
+Detalle completo: [la prueba del 16 de diciembre](https://github.com/MarioAlfredoCV/celimar-claude-skills/blob/main/orquestador-asesor/references/prueba-2026-12-16.md).
+
 ## Qué es
 
-`orquestador-asesor` lleva a Claude Cowork y Claude Code dos patrones multiagente que Anthropic documenta como funcionalidades de su plataforma para desarrolladores, y los pone al alcance de usuarios **no-code y low-code**: personas que trabajan con Claude desde la conversación, sin escribir contra la API.
+`orquestador-asesor` lleva a Claude Cowork y Claude Code dos patrones multiagente que Anthropic documenta como funcionalidades de su plataforma para desarrolladores, y los pone al alcance de personas que trabajan con Claude desde la conversación, sin escribir código contra la API.
 
-Los dos patrones que emula:
+- **Orquestador:** un modelo líder planifica y sintetiza; subagentes leen y redactan cada uno en su propio contexto y devuelven solo lo necesario.
+- **Asesor:** un modelo más fuerte revisa el trabajo o el plan y devuelve una corrección de rumbo.
 
-- **Orquestador** — un modelo líder planifica y sintetiza sin tocar el material crudo; subagentes ("workers") leen y procesan en sus propios contextos aislados y devuelven solo hallazgos destilados.
-- **Asesor** — un modelo más fuerte revisa el trabajo o el plan y devuelve una corrección de rumbo; el ejecutor continúa informado por ese consejo.
-
-La skill decide cuál estrategia conviene a cada tarea (solo-orquestador, solo-asesor, combinada — o ninguna, cuando delegar no aporta), presenta siempre el plan de organización antes de ejecutar, y corre la mecánica completa: briefs autocontenidos por worker, delegación en paralelo, pase de QA con un modelo más fuerte, manejo de errores de infraestructura y ronda de revisiones.
+La skill decide qué estrategia conviene (solo-orquestador, solo-asesor, combinada o ninguna), presenta el plan de organización antes de ejecutar y corre la mecánica completa.
 
 ## Relación con los patrones oficiales de Anthropic
 
-Esta skill no inventa los patrones; los traslada. Anthropic los implementó como capacidades de plataforma, pensadas para desarrolladores que construyen sobre la API:
+Esta skill no inventa los patrones; los traslada.
 
-- **[Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool)** (Claude Platform, en beta): un modelo ejecutor rápido puede consultar a mitad de generación a un modelo asesor de mayor inteligencia. El asesor lee la conversación completa, produce un plan o corrección, y el ejecutor continúa. Todo ocurre dentro de una sola llamada a la API — configurándolo como herramienta (`advisor_20260301`) en el arreglo `tools` de una petición programática.
-- **[Plan big, execute small](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_plan_big_execute_small.ipynb)** (cookbook oficial, Managed Agents): un coordinador de modelo frontera planifica y sintetiza mientras workers baratos hacen toda la lectura pesada en threads paralelos. En las corridas de los autores, el equipo salió aproximadamente 2.5× más barato y 3× más rápido que un agente frontera solo sometido al mismo estándar de verificación. Se configura vía el campo `multiagent` de Managed Agents — de nuevo, código contra la API.
+- **[Advisor tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/advisor-tool)** (Claude Platform, en beta): un modelo ejecutor puede consultar a mitad de generación a un modelo asesor más capaz. Se configura como herramienta en una petición a la API.
+- **[Plan big, execute small](https://github.com/anthropics/claude-cookbooks/blob/main/managed_agents/CMA_plan_big_execute_small.ipynb)** (cookbook oficial, Managed Agents): un coordinador planifica y sintetiza mientras workers baratos hacen la lectura pesada en paralelo. En las corridas de sus autores, el equipo salió cerca de 2.5 veces más barato y 3 veces más rápido que un agente potente trabajando solo. También se configura con código.
 
-**El aporte de esta skill es el acceso.** Ambas capacidades exigen hoy un perfil de desarrollador: llamadas programáticas, betas de API, notebooks de Python. Un consultor, un gestor de proyectos o un analista que trabaja desde Cowork no puede usarlas — pero sí puede instalar esta skill, que reproduce la misma lógica con la herramienta de subagentes que Cowork y Claude Code ya traen. El usuario escribe su solicitud en lenguaje natural; la skill clasifica la tarea, propone la organización multiagente y la ejecuta.
+Lo que aporta la skill es el acceso: reproduce la misma lógica con la herramienta de subagentes que Cowork y Claude Code ya traen. Se traslada el aislamiento de contexto, el paralelismo y la revisión por un modelo más fuerte. El ahorro en dinero del cookbook depende de la facturación por uso de la API, así que la skill no lo promete en una suscripción.
 
-La emulación es honesta sobre qué se traslada y qué no:
+## Modelos por estrategia
 
-- **Sí se traslada:** el aislamiento de contexto (la lectura pesada de los workers no contamina el contexto del líder), el paralelismo real y la capa de QA con un modelo más fuerte. De ahí viene el salto de calidad y velocidad.
-- **No se traslada igual:** el ahorro en dólares del cookbook proviene de la facturación por thread de la API. En una sesión con suscripción el costo se contabiliza distinto, así que la skill no promete "2.5× más barato" como si fuera dinero.
+| Estrategia | Quién hace qué |
+|---|---|
+| Combinada (incluye síntesis más piezas) | Líder Opus en alto; lectores y redactores Sonnet en medio; revisor interno Opus en medio; revisor externo Fable en medio |
+| Solo-orquestador | Líder Opus en alto; workers Haiku en máximo, sin revisor |
+| Solo-asesor | Ejecutor Sonnet en máximo; asesor Opus o Fable en medio, según el riesgo |
 
-## Beneficios y utilidad
-
-- Cuatro salidas posibles del análisis — ninguna, solo-asesor, solo-orquestador, combinada — con una matriz de decisión que evita el error más común: montar una orquesta para una tarea que un solo agente resuelve mejor.
-- Guardarraíles tomados del propio cookbook: no delegar preguntas estrechas, no delegar juicio de frontera sobre material crudo (un worker barato puede "resumir de más" justo lo importante), y recordar que los workers solo verifican lo que el brief especifica.
-- Roster fijo de modelos y esfuerzos por estrategia, siempre con la versión más reciente de cada familia, y con la advertencia explícita de que el modelo del hilo principal lo controla el usuario, no la skill:
-  - **Solo-asesor:** ejecutor Sonnet en esfuerzo máximo; asesor Fable en esfuerzo medio.
-  - **Solo-orquestador:** líder Fable en esfuerzo medio; ejecutores Sonnet en esfuerzo máximo; extractores Haiku en esfuerzo máximo, sin revisor.
-  - **Combinada:** líder Fable en esfuerzo medio; todos los workers Haiku en esfuerzo máximo; extractores-clasificadores Haiku en esfuerzo medio con revisor Sonnet en esfuerzo máximo; asesor Fable en esfuerzo medio.
-- Regla de emergencia en la combinada: si se agota la cuota de uso de Fable, entra Opus con esfuerzo high como asesor (lo cambia la skill) y como líder (lo cambia el usuario en su sesión).
-- Esquema de ronda de revisiones anunciado por adelantado: cuando el usuario pide ajustes tras ver la primera versión, la skill re-delega con la misma organización en lugar de improvisar.
-- Se acopla a `plan-first` y `prompt-six-sigma` sin duplicarlas: plan-first pone la compuerta de aprobación, six-sigma el QA genérico, y esta skill la estrategia multiagente.
+Siempre usa la versión más reciente de cada familia. Si se agota la cuota de Fable, su revisión pasa a Opus en alto. El modelo del hilo principal lo controla el usuario; la skill solo lo propone.
 
 ## Qué vas a encontrar aquí
 
-- `SKILL.md` — el flujo completo: verificación del entorno (requiere subagentes: Cowork o Claude Code, no Chat), clasificación de la tarea, construcción del plan de ejecución, mecánica de delegación y ronda de revisiones.
-- `references/matriz-decision.md` — las señales y ejemplos para elegir estrategia cuando la tarea no calza de inmediato.
-- `references/plantilla-plan.md` — el molde de la sección de Organización que se integra al plan presentado al usuario.
-- `references/prompts-roles.md` — las plantillas de instrucciones para cada rol (líder, worker, extractor-clasificador, revisor del extractor, asesor), incluido cómo debe tratarse el consejo del asesor cuando la evidencia empírica lo contradice.
+- `SKILL.md`: el flujo completo, desde clasificar la tarea hasta la ronda de revisiones.
+- `references/matriz-decision.md`: señales y ejemplos para elegir estrategia.
+- `references/plantilla-plan.md`: el molde de la organización que se presenta antes de ejecutar.
+- `references/prompts-roles.md`: las instrucciones de cada rol.
+- `references/prueba-2026-12-16.md` y `references/prueba-2026-12-11.md`: las pruebas medidas.
+- `scripts/`: programas que arman los lotes de lectura, comprueban citas y cifras, sortean la muestra y clasifican la causa de cada error.
 
 ## Caso de uso
 
-Un equipo tiene 8 transcripciones de reuniones y necesita un documento resumen por cada una, con calidad homogénea. La skill clasifica: hay volumen paralelizable (8 piezas independientes) y cada pieza merece QA antes de consolidarse → estrategia **combinada**. Presenta el plan: el líder redacta los briefs y no lee ninguna transcripción cruda; 8 workers procesan una transcripción cada uno en su propio contexto; un asesor con modelo más fuerte revisa cada borrador antes de que el worker lo entregue destilado al líder; el líder consolida. El usuario aprueba, los workers corren en paralelo y el resultado llega en una fracción del tiempo que tomaría en serie — sin que las 8 transcripciones completas pasaran jamás por el contexto del hilo principal, que se mantiene limpio para la síntesis. Cuando el usuario pide ajustar dos de los documentos, la skill re-delega solo esas dos piezas a sus workers originales.
+Un equipo tiene 8 reuniones y necesita una ficha por reunión y un informe que las consolide con los correos y el contrato del proyecto. La skill lo reconoce como solicitud mixta y presenta el plan: dos lectores para las fuentes del informe, redactores para las fichas, un piloto con las dos fichas más difíciles y un revisor. El usuario aprueba, el trabajo corre en paralelo y el líder escribe el informe desde las notas de los lectores, sin cargar los documentos completos en su contexto. Si algo sale a un cliente o proveedor, pasa además por el revisor externo.
+
+Se apoya en `plan-first` para pedir aprobación antes de ejecutar y en `humanizer` para pulir el texto final.
 
 ## Versión
 
-Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 16 de noviembre de 2026.
+Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 16 de diciembre de 2026.

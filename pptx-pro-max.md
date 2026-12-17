@@ -8,6 +8,10 @@ Se apoya en fuentes de autoridad reconocidas — Minto, Alley, Mayer, Duarte, Kn
 
 Cada pieza que produce esta skill es un `.pptx` 100% editable: texto real, formas y gráficos nativos que se pueden modificar en PowerPoint. Es la contraparte de [deck-studio](deck-studio), que en cambio empaqueta cada lámina como imagen para maximizar el impacto visual a costa de la edición posterior.
 
+## Modo add-in (Claude para PowerPoint)
+
+Dentro de PowerPoint el add-in no puede crear archivos, así que la skill aplica sus reglas directamente sobre la presentación abierta, sin motor ni render (y sin el validador, salvo que le adjuntes una copia del archivo): revisa releyendo cada lámina y te pide comprobar el resultado en vista de presentación. Respeta la plantilla del archivo y toca solo las láminas pedidas. Los requisitos de más abajo no aplican en este modo. En Claude Code, Cowork y Chat funciona igual que siempre.
+
 ## Beneficios y utilidad
 
 - Evita el patrón "título + viñetas" por defecto: obliga a definir audiencia, propósito y canal antes de diseñar, y a que cada lámina cargue un título-afirmación con su "so what".
@@ -26,6 +30,7 @@ Cada pieza que produce esta skill es un `.pptx` 100% editable: texto real, forma
 - `references/05-catalogo-plantillas.md` — catálogo de plantillas de negocio editables, con criterio de "usar / no usar cuando" y el patrón `pptxgenjs` correspondiente a cada una.
 - `references/06-proceso-qa.md` — el proceso de construcción y el triple control de calidad (comunicación, validador técnico, revisión visual renderizada).
 - `references/07-motor-y-render.md` — detalle técnico del motor `pptxgenjs` y del render con LibreOffice y poppler para el QA visual.
+- `references/08-modo-add-in.md` — qué se mantiene y qué cambia dentro de Claude para PowerPoint.
 - `scripts/validate_deck.py` — el validador propio. Revisa en dos niveles: errores que rompen PowerPoint (XML mal formado, gráficos con ejes no declarados, colores hex inválidos, relaciones rotas, placeholders sin reemplazar) y advertencias de calidad (contraste WCAG, tamaños de fuente, tipografías inseguras, antipatrones visuales). Se ejecuta con `python3 scripts/validate_deck.py salida.pptx`, y con `--strict` trata las advertencias como errores.
 
 ## Caso de uso
@@ -53,4 +58,4 @@ Todas estas dependencias son de código abierto y, según el README de la skill,
 
 ## Versión
 
-Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 26 de agosto de 2026.
+Sin versión formal declarada. Última actualización de la carpeta en el repositorio: 16 de diciembre de 2026.
